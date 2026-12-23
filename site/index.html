@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090b16">
+<title>RUSTTOOL — настройка графики и мониторинг Rust</title>
+<meta name="description" content="Цветовые профили, замеры FPS и помощник Rust для Windows. Попробуй интерактивное сравнение до и после.">
+<link rel="icon" href="assets/Logo256.png"><link rel="stylesheet" href="assets/font.css"><link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script><script defer src="app.js"></script><script defer src="account.js"></script></head>
+<body id="top">
+<header><div class="wrap bar"><a href="#top" class="brand"><img src="assets/Logo256.png" width="40" height="40" alt="">RUST<span>TOOL</span></a>
+<nav id="menu"><a href="#compare">До и после</a><a href="#tools">Возможности</a><a href="#prices">Цена</a><a href="#start">Инструкция</a><a href="#faq">FAQ</a></nav>
+<button class="btn compact" data-access id="sign">Войти</button><button type="button" class="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></header>
+<main>
+<section class="hero"><div class="wrap stage">
+<div class="intro"><div class="os"><svg viewBox="0 0 20 20"><path stroke="none" fill="currentColor" d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg> Windows 10 / 11 <i></i> x64 <i></i> v1.1.0</div>
+<h1>Настрой Rust<br><em>под себя.</em></h1>
+<p>Управляй цветом, подбирай графику под свой ПК и отслеживай просадки FPS в одном приложении.</p>
+<div class="actions"><a class="btn primary" href="#account" data-access><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Получить доступ</a><a class="btn glass" href="#compare"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 5H3v14h5M16 5h5v14h-5"/></svg> До и после</a></div></div>
+<div class="bottom"><a class="scroll" href="#tools"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 7v4"/></svg> Изучить возможности</a>
+<div class="deck"><audio id="audio" preload="none" src="assets/pulse.mp3"></audio>
+<button id="play" aria-label="Включить музыку"><img src="assets/cover0.png" alt=""><svg viewBox="0 0 24 24"><path fill="white" stroke="none" d="M7 4v16l13-8z"/></svg></button>
+<div><small>Музыка RUSTTOOL</small><strong id="track">Северный импульс</strong></div>
+<div class="wave" aria-hidden="true"></div>
+<button id="next" aria-label="Следующий трек"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 5v14l11-7zM17 5h2v14h-2z"/></svg></button></div>
+</div></div></section>
+<section class="wrap block" id="compare"><div class="split"><h2>До <em>и после</em></h2><p id="demoNote">Слева — оригинальный кадр из Rust. Справа — пример цветового фильтра в браузере. Потяни разделитель, чтобы увидеть разницу.</p></div>
+<div class="comparison real" id="scene">
+<img class="scene before" id="before" src="assets/rust.png" alt="Исходный вид сцены">
+<img class="scene after" id="after" src="assets/rust.png" alt="Сцена после цветокоррекции">
+<span class="tag left">До</span><span class="tag right">После</span>
+<div class="seam"><b><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></b></div>
+<input id="slider" type="range" min="0" max="100" value="48" aria-label="Доля исходной картинки"></div>
+<div class="controls"><div id="looks" class="chips"><button aria-pressed="true">Насыщенный</button><button aria-pressed="false">Мягкий</button><button aria-pressed="false">Холодный</button></div>
+<button class="sub" id="choose" aria-expanded="false" aria-controls="uploads">Сравнить свои снимки</button></div>
+<div id="uploads" hidden><p>Выбери кадр «До», чтобы попробовать фильтры. Добавь «После» для сравнения без обработки. Снимки остаются в браузере.</p><div class="controls"><label class="picker"><span>Кадр «До»</span><span class="fileButton"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Выбрать файл</span><span class="filename" id="firstName">Файл не выбран</span><input type="file" accept="image/png,image/jpeg,image/webp" id="first" aria-label="Выбрать кадр «До»"></label><label class="picker"><span>Кадр «После»</span><span class="fileButton"><svg viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Выбрать файл</span><span class="filename" id="secondName">Файл не выбран</span><input type="file" accept="image/png,image/jpeg,image/webp" id="second" aria-label="Выбрать кадр «После»"></label><button id="reset" class="sub">Сбросить</button></div><p role="status" id="msg"></p></div>
+</section>
+<section class="band" id="tools"><div class="wrap block"><h2>Внутри <em>RUSTTOOL</em></h2>
+<div class="gallery"><div id="choices"></div>
+<button class="shot" aria-label="Увеличить снимок интерфейса"><img width="1200" height="810" loading="lazy" id="screen" src="assets/profiles.png" alt="Автоподбор профиля"><span>⤢</span></button></div></div></section>
+<section class="wrap block duo" id="fps"><div><h2>Цель по FPS</h2><p>Выбери частоту и посмотри, сколько времени есть на один кадр. В приложении этот бюджет помогает находить просадки и подбирать настройки.</p><div class="chips" id="targets"><button aria-pressed="false">60</button><button aria-pressed="true">90</button><button aria-pressed="false">120</button><button aria-pressed="false">144</button></div></div>
+<div class="metric"><span id="goal">90 FPS</span><strong id="budget">11,11 <small>мс</small></strong><div class="meter"></div><small>Время на кадр при равномерной отрисовке</small></div></section>
+<section class="wrap block duo helper"><button class="shot" aria-label="Увеличить снимок помощника"><img loading="lazy" width="1200" height="810" src="assets/base.png" alt="Пример плана каменной базы"><span>⤢</span></button>
+<div><h2>Помощник Rust</h2><p>Отметь РТ на своей карте, рассчитай стоимость базы и расход ресурсов за неделю. Сохрани адреса серверов и проверь пинг перед игрой.</p>
+<details><summary>Камеры и события</summary><p>Поиск по 45 кодам камер, избранные позиции и до 20 таймеров с ручным запуском.</p></details>
+<details><summary>Калькуляторы и справочники</summary><p>Сравни затраты на рейд, рассчитай время переплавки и выход ресурсов из 15 компонентов.</p></details></div></section>
+<section id="prices"><div class="wrap block">
+<div class="subscription">
+ <div><h2>Подписка <em>RUSTTOOL</em></h2>
+ <p>Профили графики, цветовые фильтры, мониторинг FPS и помощник Rust в одной подписке.</p><button class="btn primary" data-access id="subscribe">Оформить подписку</button></div>
+ <div class="price"><strong id="monthly">$5</strong><span>в месяц</span></div>
+</div>
+</div></section>
+<section class="wrap block duo" id="start"><div><h2>Первый запуск</h2><p>Windows 10 или 11, 64 бита. Среда .NET уже включена в файл.</p><a class="btn primary" href="#account" data-access><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Получить доступ</a></div>
+<ol><li><b>Открой RUSTTOOL.exe</b><p>Войди с почтой и паролем от сайта. Затем проверь папку игры в «Настройках Rust».</p></li><li><b>Сделай замер</b><p>В «Мониторинге» нажми «Измерить FPS» и вернись в игру на 30 секунд.</p></li><li><b>Проверь изменения</b><p>Выбери профиль, открой черновик и закрой Rust перед записью. Повтори замер в той же сцене.</p></li></ol></section>
+<section class="wrap block duo" id="faq"><h2>Частые вопросы</h2><div>
+<details><summary>Изменится ли цвет на всём экране?</summary><p>Да, фильтр приложения действует на весь рабочий стол. Сначала попробуй предпросмотр на 12 секунд. На сайте меняется только картинка в сравнении.</p></details><details><summary>Сколько FPS я получу?</summary><p>Универсальной прибавки нет. Сравни средний FPS и 1% Low до и после настройки на одном сервере.</p></details><details><summary>Как вернуть прежние настройки?</summary><p>Перед записью client.cfg программа создаёт копию. «Откатить всё» возвращает поддерживаемые изменения из журнала. Ручные изменения вне приложения и закрытые программы не восстанавливаются.</p></details><details><summary>Как программа взаимодействует с Rust?</summary><p>Настройки графики записываются в client.cfg после подтверждения. Для замера кадров используется PresentMon. Приложение не читает память игры и не изменяет Easy Anti-Cheat.</p></details><details><summary>Можно включить свою музыку?</summary><p>Да. В разделе «Настройки» выбери файл MP3, WAV, M4A или WMA. Там же можно отключить музыку или повторять один трек.</p></details>
+</div></section></main>
+<footer><div class="wrap bar"><a href="#top" class="brand"><img src="assets/Logo256.png" width="40" height="40" alt="">RUST<span>TOOL</span></a><small>Независимый проект. Не связан с Facepunch Studios.</small><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="account" aria-labelledby="accountTitle">
+ <button class="dismiss" aria-label="Закрыть окно">×</button>
+ <div class="brand"><img src="assets/Logo256.png" width="38" height="38" alt="">RUST<span>TOOL</span></div>
+ <h2 id="accountTitle">Вход</h2>
+ <form id="credentials" method="post">
+  <label>Электронная почта<input type="email" id="mail" required maxlength="254" autocomplete="username" placeholder="name@example.com"></label>
+  <label>Пароль<input type="password" id="password" required minlength="10" maxlength="128" autocomplete="current-password" placeholder="От 10 символов"></label>
+  <label id="rememberLabel"><input type="checkbox" id="remember"> Запомнить меня на 30 дней</label>
+  <button class="btn primary" id="submitLogin">Войти</button>
+  <button type="button" class="link" id="switchLogin">Создать аккаунт</button>
+ </form>
+ <div id="member" hidden>
+  <strong id="identity"></strong><p id="accessState"></p>
+  <a class="btn primary" id="download" href="/api/download" download hidden>Скачать RUSTTOOL</a>
+  <button class="btn primary" id="checkout">Подписка за $5 в месяц</button>
+  <button class="link" id="refreshAccount">Проверить оплату</button>
+  <button class="link" id="logout">Выйти</button>
+ </div>
+ <p role="status" id="feedback"></p>
+</dialog>
+<dialog id="zoom"><button aria-label="Закрыть">×</button><img alt=""></dialog>
+</body></html>
+
+
+
+
