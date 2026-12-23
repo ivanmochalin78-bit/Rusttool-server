@@ -20,13 +20,15 @@ builder.Services.AddRateLimiter(o=>{
 var app=builder.Build();
 var storage=Path.Combine(home,"private");
 Directory.CreateDirectory(storage);
-var accounts=new Accounts(Path.Combine(storage,"members.sqlite"));
+var databaseUrl=cloud ? Environment.GetEnvironmentVariable("DATABASE_URL") : null;
+var accountsEnabled=!cloud || !string.IsNullOrWhiteSpace(databaseUrl);
+var accounts=new Accounts(Path.Combine(storage,"members.sqlite"),accountsEnabled?databaseUrl:null);
 var billing=new Billing(origin);
 var file=Path.Combine(storage,"RUSTTOOL.exe");
 app.Use(async(ctx,next)=>{
     var r=ctx.Request;
     if(r.Path=="/healthz" && HttpMethods.IsGet(r.Method)){await ctx.Response.WriteAsync("ok");return;}
-    if(cloud && r.Path.StartsWithSegments("/api") && Environment.GetEnvironmentVariable("RT_ACCOUNTS")!="enabled")
+    if(cloud && r.Path.StartsWithSegments("/api") && !accountsEnabled)
     {ctx.Response.StatusCode=503;return;}
     if(r.Host.Value!=url.Authority || (HttpMethods.IsPost(r.Method) &&
         (r.Headers["X-Rusttool"]!="1" || (r.Headers.ContainsKey("Origin") && r.Headers.Origin!=origin))))
@@ -79,5 +81,6 @@ if((args.Contains("--open")||args.Contains("--launcher"))&&origin==local){
     }
     Open();await app.WaitForShutdownAsync();
 }else await app.RunAsync();
+
 
 
