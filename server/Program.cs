@@ -44,6 +44,7 @@ void Serve(string name,string type)=>app.MapGet("/"+name,()=>Results.File(Path.C
 app.MapGet("/",()=>Results.File(Path.Combine(site,"index.html"),"text/html; charset=utf-8"));
 Serve("index.html","text/html; charset=utf-8");
 Serve("robots.txt","text/plain; charset=utf-8");
+app.MapGet("/googlef6752feec38047e2.html", () => Results.Text("google-site-verification: googlef6752feec38047e2.html", "text/html"));
 Serve("sitemap.xml","application/xml; charset=utf-8");
 foreach(var name in new[]{"app.js","account.js","config.js"})Serve(name,"text/javascript; charset=utf-8");
 Serve("style.css","text/css; charset=utf-8");
@@ -83,6 +84,7 @@ if((args.Contains("--open")||args.Contains("--launcher"))&&origin==local){
     }
     Open();await app.WaitForShutdownAsync();
 }else await app.RunAsync();
+
 
 
 
