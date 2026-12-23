@@ -43,6 +43,8 @@ var site=Path.Combine(home,"site");
 void Serve(string name,string type)=>app.MapGet("/"+name,()=>Results.File(Path.Combine(site,name),type,enableRangeProcessing:true));
 app.MapGet("/",()=>Results.File(Path.Combine(site,"index.html"),"text/html; charset=utf-8"));
 Serve("index.html","text/html; charset=utf-8");
+Serve("robots.txt","text/plain; charset=utf-8");
+Serve("sitemap.xml","application/xml; charset=utf-8");
 foreach(var name in new[]{"app.js","account.js","config.js"})Serve(name,"text/javascript; charset=utf-8");
 Serve("style.css","text/css; charset=utf-8");
 var mime=new Dictionary<string,string>{{".css","text/css"},{".png","image/png"},{".jpg","image/jpeg"},{".mp3","audio/mpeg"},{".otf","font/otf"},{".txt","text/plain"}};
@@ -81,6 +83,7 @@ if((args.Contains("--open")||args.Contains("--launcher"))&&origin==local){
     }
     Open();await app.WaitForShutdownAsync();
 }else await app.RunAsync();
+
 
 
 
